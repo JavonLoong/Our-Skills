@@ -1,0 +1,7 @@
+interface:
+  display_name: "分析审查"
+  short_description: "审查已有分析稿与审查意见，输出可执行的复核与修订建议"
+  default_prompt: "Use $analysis-review to audit an existing analysis draft or prior review, verify claims against source materials when available, and return a standalone review memo, second-pass review, or merged final review."
+
+policy:
+  allow_implicit_invocation: true

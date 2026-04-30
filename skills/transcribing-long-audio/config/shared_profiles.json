@@ -1,0 +1,108 @@
+﻿{
+    "default_profile":  "gemini-audio",
+    "profiles":  {
+                     "gemini-audio":  {
+                                          "name":  "gemini-audio",
+                                          "endpoint":  "https://generativelanguage.googleapis.com",
+                                          "model":  "models/gemini-2.5-flash",
+                                          "provider_kind":  "gemini",
+                                          "api_key":  null,
+                                          "api_key_env":  "GEMINI_API_KEY",
+                                          "api_key_pool":  [
+
+                                                           ],
+                                          "api_key_env_pool":  [
+                                                                   "GEMINI_API_KEY",
+                                                                   "GEMINI_API_KEY_2"
+                                                               ],
+                                          "auth_header":  "Authorization",
+                                          "auth_prefix":  "Bearer",
+                                          "headers":  {
+
+                                                      },
+                                          "fields":  {
+
+                                                     },
+                                          "chunk_seconds":  900,
+                                          "overlap_seconds":  3.0,
+                                          "request_timeout":  300,
+                                          "max_retries":  3,
+                                          "language":  null,
+                                          "prompt":  null,
+                                          "speaker_backend":  "provider",
+                                          "gemini_thinking_level":  null,
+                                          "diarization_model":  "pyannote/speaker-diarization-3.1",
+                                          "hf_token":  null,
+                                          "hf_token_env":  null
+                                      },
+                     "custom-gemini-15pro":  {
+                                                 "name":  "custom-gemini-15pro",
+                                                 "endpoint":  "https://generativelanguage.googleapis.com",
+                                                 "model":  "models/gemini-1.5-pro",
+                                                 "provider_kind":  "gemini",
+                                                 "api_key":  null,
+                                                 "api_key_env":  "GEMINI_API_KEY",
+                                                 "api_key_pool":  [
+
+                                                                  ],
+                                                 "api_key_env_pool":  [
+                                                                          "GEMINI_API_KEY",
+                                                                          "GEMINI_API_KEY_2"
+                                                                      ],
+                                                 "auth_header":  "Authorization",
+                                                 "auth_prefix":  "Bearer",
+                                                 "headers":  {
+
+                                                             },
+                                                 "fields":  {
+
+                                                            },
+                                                 "chunk_seconds":  900,
+                                                 "overlap_seconds":  3.0,
+                                                 "request_timeout":  300,
+                                                 "max_retries":  3,
+                                                 "language":  null,
+                                                 "prompt":  null,
+                                                 "speaker_backend":  "provider",
+                                                 "gemini_thinking_level":  null,
+                                                 "diarization_model":  "pyannote/speaker-diarization-3.1",
+                                                 "hf_token":  null,
+                                                 "hf_token_env":  null
+                                             },
+                     "gemini-3-flash":  {
+                                            "name":  "gemini-3-flash",
+                                            "endpoint":  "https://generativelanguage.googleapis.com",
+                                            "model":  "models/gemini-3-flash-preview",
+                                            "provider_kind":  "gemini",
+                                            "api_key":  null,
+                                            "api_key_env":  "GEMINI_API_KEY",
+                                            "api_key_pool":  [
+
+                                                             ],
+                                            "api_key_env_pool":  [
+                                                                     "GEMINI_API_KEY",
+                                                                     "GEMINI_API_KEY_2"
+                                                                 ],
+                                            "auth_header":  "Authorization",
+                                            "auth_prefix":  "Bearer",
+                                            "headers":  {
+
+                                                        },
+                                            "fields":  {
+
+                                                       },
+                                            "chunk_seconds":  300,
+                                            "overlap_seconds":  3.0,
+                                            "request_timeout":  600,
+                                            "max_retries":  5,
+                                            "language":  null,
+                                            "prompt":  null,
+                                            "speaker_backend":  "provider",
+                                            "gemini_thinking_level":  null,
+                                            "no_json":  false,
+                                            "diarization_model":  "pyannote/speaker-diarization-3.1",
+                                            "hf_token":  null,
+                                            "hf_token_env":  null
+                                        }
+                 }
+}

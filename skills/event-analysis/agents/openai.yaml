@@ -1,0 +1,7 @@
+interface:
+  display_name: "事件本末分析"
+  short_description: "分析逐字稿与高噪声材料，按模式输出结构化事件本末、内部决策纪要与行动报告"
+  default_prompt: "Use $event-analysis to analyze raw transcript or event materials, build a high-confidence fact base, choose the right report mode (`standalone`, `series`, `briefing`, or `briefing + full`), and when serving internal decisions, render the result as a structured memo with evidence anchors and response actions."
+
+policy:
+  allow_implicit_invocation: true

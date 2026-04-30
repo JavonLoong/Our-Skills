@@ -1,0 +1,4 @@
+interface:
+  display_name: "对抗式分析"
+  short_description: "先由主线程建模任务、编排角色、锁定材料与配置，再按作者/审稿人机制迭代收口，并可把中间产物存到单独目录。"
+  default_prompt: "Use $adversarial-analysis to first model the task, design the author/reviewer roles, lock the materials and config, recommend single-thread or dual-agent mode and fixed_rounds or adaptive termination, set up an artifact directory for intermediate deliverables, then stop and ask me to confirm before starting the actual analysis or creating agents."

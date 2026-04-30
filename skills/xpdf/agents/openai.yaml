@@ -1,0 +1,4 @@
+interface:
+  display_name: "三版PDF生成器"
+  short_description: "同时生成竖版报告、横版PPT和大白话解释版 PDF"
+  default_prompt: "$xpdf 帮我把这份内容做成 PDF，并同时生成竖版、横版和解释版"

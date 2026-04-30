@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-capture"
+version = "0.7.0"
+description = "Export WeChat chat history — screenshot mode (zero intrusion) + database mode"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+dependencies = [
+    "pyautogui>=0.9.53",
+    "Pillow>=9.0",
+    "numpy>=1.21",
+    "pyperclip>=1.8",
+]
+
+[project.optional-dependencies]
+database = [
+    "zstandard>=0.18",
+    "pycryptodome>=3.15",
+]
+voice = [
+    "pilk>=0.2",
+]
+ai = [
+    "google-genai>=1.0",
+    "openai>=1.0",
+]
+# 全量安装：pip install -e ".[all]"
+all = [
+    "wechat-capture[database,voice,ai]",
+]
+
+[project.scripts]
+wechat-capture = "wechat_capture.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wechat_capture*"]

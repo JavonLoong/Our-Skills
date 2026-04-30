@@ -1,0 +1,6 @@
+{
+  "version": "1.0",
+  "model": "speechbrain/spkrec-ecapa-voxceleb",
+  "embedding_dim": 192,
+  "speakers": {}
+}

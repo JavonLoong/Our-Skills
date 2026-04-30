@@ -1,0 +1,4 @@
+interface:
+  display_name: "Transcribing Long Audio"
+  short_description: "Transcribe long recordings with speaker labels"
+  default_prompt: "Use $transcribing-long-audio to transcribe this recording into a speaker-labeled TXT file."

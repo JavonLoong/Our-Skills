@@ -1,0 +1,48 @@
+% xpdf 竖版报告模板
+% 变量说明：
+%   {{TITLE}}      - 文档标题
+%   {{AUTHOR}}     - 作者
+%   {{DATE}}       - 日期
+%   正文占位符会在下方的内容插槽处被替换为 LaTeX 正文（用 \section{} 分节）
+% !TEX program = xelatex
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[UTF8,heading=true]{ctex}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+
+\usepackage[top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!8},
+  frame=single, rulecolor=\color{gray!30},
+  breaklines=true, numbers=none,
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} {{TITLE}}}
+\fancyhead[R]{\small\color{gray} {{AUTHOR}}}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries {{TITLE}}}\\[8pt]
+  {\large {{AUTHOR}} \quad {{DATE}}}
+\end{center}
+\vspace{6mm}
+
+{{CONTENT}}
+
+\end{document}

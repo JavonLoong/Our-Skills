@@ -1,0 +1,93 @@
+% xpdf explained template (landscape + term boxes)
+% Placeholders:
+%   {{TITLE}}   - document title
+%   {{AUTHOR}}  - author
+%   {{DATE}}    - date
+%   Body content is injected at the content slot later in the document.
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,landscape]{article}
+
+\usepackage[UTF8,heading=true]{ctex}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+
+\usepackage[top=20mm,bottom=20mm,left=20mm,right=20mm,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+
+\tcbuselibrary{skins,breakable}
+
+\hypersetup{colorlinks=true, linkcolor=blue!60!black, urlcolor=blue!60!black}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  rulecolor=\color{gray!30},
+  breaklines=true,
+  numbers=none,
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray} {{TITLE}}}
+\fancyhead[R]{\small\color{gray} {{AUTHOR}}}
+\fancyfoot[C]{\thepage}
+
+% Blue term box for plain-language explanations.
+\newtcolorbox{termbox}[1]{
+  colback=blue!3,
+  colframe=blue!40,
+  fonttitle=\bfseries,
+  title={#1},
+  rounded corners,
+  boxrule=0.5pt,
+  left=4pt,
+  right=4pt,
+  top=2pt,
+  bottom=2pt,
+  before skip=4pt,
+  after skip=4pt,
+}
+
+% Reusable TikZ node style
+\tikzset{
+  sbox/.style={
+    rectangle,
+    rounded corners=6pt,
+    minimum width=28mm,
+    minimum height=18mm,
+    align=center,
+    font=\small
+  },
+}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries {{TITLE}} - Ready to Present}\\[8pt]
+  {\large {{AUTHOR}} \quad {{DATE}}}
+\end{center}
+\vspace{4mm}
+
+\noindent\rule{\textwidth}{0.4pt}
+
+\textbf{Use this version to explain the work in plain language. Read the blue boxes first, then use the main text as your speaking notes.}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{4mm}
+
+% === Body content ===
+% Use \begin{termbox}{Term name} ... \end{termbox} for terminology.
+% Use \begin{quote}\kaishu ... \end{quote} for speaking notes.
+{{CONTENT}}
+
+\end{document}

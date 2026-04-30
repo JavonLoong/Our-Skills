@@ -1,0 +1,76 @@
+% xpdf 横版PPT式模板
+% 变量同竖版，额外需要：
+%   {{INSTITUTE}}  - 副标题/机构信息
+% !TEX program = xelatex
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[UTF8]{ctex}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage{xcolor}
+\definecolor{mainblue}{HTML}{1565C0}
+\definecolor{accentorg}{HTML}{FF6F00}
+\definecolor{goodgreen}{HTML}{2E7D32}
+\definecolor{badred}{HTML}{C62828}
+\definecolor{purp}{HTML}{6A1B9A}
+\definecolor{lightbg}{HTML}{F5F7FA}
+\definecolor{graytext}{HTML}{757575}
+
+\setbeamercolor{structure}{fg=mainblue}
+\setbeamercolor{frametitle}{bg=mainblue,fg=white}
+\setbeamercolor{title}{bg=mainblue!90,fg=white}
+\setbeamercolor{block title}{bg=mainblue,fg=white}
+\setbeamercolor{block body}{bg=lightbg}
+\setbeamercolor{block title alerted}{bg=badred,fg=white}
+\setbeamercolor{block body alerted}{bg=badred!5}
+\setbeamercolor{block title example}{bg=goodgreen,fg=white}
+\setbeamercolor{block body example}{bg=goodgreen!5}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{fontawesome5}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+% 预定义TikZ样式（避免Beamer的#参数冲突）
+% 使用方法：\node[sbox, draw=blue!70, fill=blue!7] ...
+\tikzset{
+  sbox/.style={rectangle, rounded corners=6pt,
+    minimum width=28mm, minimum height=18mm, align=center, font=\small},
+  kvcard/.style={rectangle, rounded corners=4pt,
+    minimum width=50mm, minimum height=12mm, font=\small, align=left, inner xsep=6pt},
+  phasecard/.style={rectangle, rounded corners=5pt,
+    minimum width=100mm, minimum height=16mm, font=\small, align=left, inner xsep=8pt},
+}
+
+\title{{{TITLE}}}
+\subtitle{{{INSTITUTE}}}
+\author{{{AUTHOR}}}
+\date{{{DATE}}}
+
+\begin{document}
+
+% 封面
+\begin{frame}
+\titlepage
+\end{frame}
+
+% === 在此插入 \begin{frame}{标题} ... \end{frame} ===
+
+{{CONTENT}}
+
+% 结尾
+\begin{frame}{}
+\begin{center}
+\vspace{15mm}
+{\Huge\bfseries\color{mainblue} 谢谢}
+\end{center}
+\end{frame}
+
+\end{document}

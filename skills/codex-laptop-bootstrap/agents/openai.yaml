@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex 笔记本恢复"
+  short_description: "指导新笔记本恢复四个 agent 及状态机交互机制"
+  default_prompt: "Use $codex-laptop-bootstrap to tell me how to restore and run the four step_by_step agents and their interaction mechanism after I log into Codex on a new laptop."

@@ -1,0 +1,174 @@
+% !TEX program = xelatex
+% Default layout is landscape. Remove `landscape` if a portrait page works better.
+\documentclass[11pt,a4paper,landscape]{article}
+
+% --- 中文支持 ---
+\usepackage[UTF8,heading=true]{ctex}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+\setCJKsansfont{SimHei}
+\setCJKmonofont{FangSong}
+
+% --- 页面布局 ---
+\usepackage[top=12mm,bottom=12mm,left=12mm,right=12mm]{geometry}
+\pagestyle{empty}
+
+% --- 颜色系统 ---
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\definecolor{primary}{HTML}{1565C0}
+\definecolor{primaryLight}{HTML}{42A5F5}
+\definecolor{primaryDark}{HTML}{0D47A1}
+\definecolor{accent}{HTML}{FF6F00}
+\definecolor{accentLight}{HTML}{FFA726}
+\definecolor{success}{HTML}{2E7D32}
+\definecolor{successLight}{HTML}{66BB6A}
+\definecolor{danger}{HTML}{C62828}
+\definecolor{dangerLight}{HTML}{EF5350}
+\definecolor{purple}{HTML}{6A1B9A}
+\definecolor{purpleLight}{HTML}{AB47BC}
+\definecolor{teal}{HTML}{00695C}
+\definecolor{tealLight}{HTML}{26A69A}
+\definecolor{bgPage}{HTML}{F5F7FA}
+\definecolor{bgCard}{HTML}{FFFFFF}
+\definecolor{gray80}{HTML}{424242}
+\definecolor{gray60}{HTML}{757575}
+\definecolor{gray40}{HTML}{BDBDBD}
+\definecolor{gray20}{HTML}{E0E0E0}
+
+% --- TikZ 全家桶 ---
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shadows.blur,
+  calc,
+  shapes.geometric,
+  fit,
+  backgrounds,
+  decorations.pathreplacing,
+  patterns,
+  fadings,
+  mindmap,
+  trees,
+  snakes
+}
+
+% --- 其他必备包 ---
+\usepackage{fontawesome5}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{anyfontsize}
+\usepackage{hyperref}
+\hypersetup{colorlinks=false}
+
+% ==========================================
+% 全局公用样式定义
+% ==========================================
+\tikzset{
+  card/.style={
+    rectangle,
+    rounded corners=6pt,
+    draw=gray20,
+    line width=0.4pt,
+    fill=bgCard,
+    minimum width=#1,
+    inner sep=8pt,
+    align=center,
+    blur shadow={
+      shadow blur steps=6,
+      shadow xshift=0.6pt,
+      shadow yshift=-0.8pt,
+      shadow blur radius=2pt,
+      shadow opacity=12
+    }
+  },
+  card/.default=50mm,
+  iconCircle/.style={
+    circle,
+    minimum size=14mm,
+    fill=#1,
+    text=white,
+    font=\Large,
+    inner sep=0pt
+  },
+  iconCircle/.default=primary,
+  bigIconCircle/.style={
+    circle,
+    minimum size=18mm,
+    fill=#1,
+    text=white,
+    font=\LARGE,
+    inner sep=0pt
+  },
+  bigIconCircle/.default=primary,
+  phase/.style={
+    rectangle,
+    rounded corners=4pt,
+    minimum width=145mm,
+    minimum height=16mm,
+    fill=#1,
+    text=white,
+    font=\sffamily\bfseries\normalsize,
+    inner xsep=10pt,
+    align=left,
+    blur shadow={
+      shadow blur steps=4,
+      shadow xshift=0.4pt,
+      shadow yshift=-0.6pt,
+      shadow blur radius=1.5pt,
+      shadow opacity=10
+    }
+  },
+  phase/.default=primary,
+  badge/.style={
+    rectangle,
+    rounded corners=2pt,
+    minimum height=6mm,
+    fill=#1,
+    text=white,
+    font=\sffamily\bfseries\tiny,
+    inner xsep=5pt,
+    inner ysep=1pt
+  },
+  badge/.default=primary,
+  tagline/.style={
+    rectangle,
+    rounded corners=999pt,
+    fill=#1,
+    text=white,
+    font=\sffamily\bfseries\small,
+    inner xsep=10pt,
+    inner ysep=4pt
+  },
+  tagline/.default=primary!12,
+  dobox/.style={
+    rectangle,
+    rounded corners=6pt,
+    draw=#1!55,
+    line width=0.6pt,
+    fill=#1!8,
+    minimum width=72mm,
+    minimum height=12mm,
+    text width=62mm,
+    align=left,
+    text=gray80,
+    font=\sffamily\small,
+    inner xsep=8pt,
+    inner ysep=5pt,
+    blur shadow={
+      shadow blur steps=4,
+      shadow xshift=0.4pt,
+      shadow yshift=-0.6pt,
+      shadow blur radius=1.5pt,
+      shadow opacity=10
+    }
+  },
+  dobox/.default=primary
+}
+
+% 页脚辅助页码
+\newcommand{\pagemark}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,font=\sffamily\tiny\color{gray40}]
+      at ([xshift=-8mm,yshift=8mm]current page.south east) {#1};
+  \end{tikzpicture}%
+}

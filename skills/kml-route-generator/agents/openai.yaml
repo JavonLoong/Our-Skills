@@ -1,0 +1,4 @@
+interface:
+  display_name: "KML Route Generator & My Maps Publisher"
+  short_description: "Generate real-route KML maps and optionally publish to My Maps"
+  default_prompt: "Use $kml-route-generator to generate a real-route KML map from this travel plan. Use Google route polylines for every non-flight segment, prefer google-maps MCP when available, and if MCP is unavailable but GOOGLE_MAPS_API_KEY exists, fall back to Google Geocoding HTTP API plus Routes API v2. Use Amap only as an optional mainland-China geocoding/transit-info helper before optionally publishing to Google My Maps."
